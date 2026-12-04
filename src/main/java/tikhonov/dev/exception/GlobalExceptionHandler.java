@@ -16,7 +16,7 @@ import java.util.NoSuchElementException;
 
 /**
  * Переводит исключения API в единый ответ {@link ServerMessageError}.
- * Обработчик проверки полей уже готов и сработает, когда на запросах появится {@code @Valid}.
+ * Ошибки {@code @Valid} дают 400, отсутствующий объект — 404, всё прочее — 500.
  */
 @RestControllerAdvice
 public class GlobalExceptionHandler {

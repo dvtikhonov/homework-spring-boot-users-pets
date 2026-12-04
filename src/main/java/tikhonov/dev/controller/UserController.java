@@ -1,5 +1,6 @@
 package tikhonov.dev.controller;
 
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -50,7 +51,7 @@ public class UserController {
 	 * @return 201 и созданный пользователь
 	 */
 	@PostMapping
-	public ResponseEntity<UserDto> createUser(@RequestBody UserRequest request) {
+	public ResponseEntity<UserDto> createUser(@RequestBody @Valid UserRequest request) {
 		User savedUser = userService.createUser(userDtoConverter.toUser(request));
 		return ResponseEntity.status(HttpStatus.CREATED).body(userDtoConverter.toDto(savedUser));
 	}
@@ -74,7 +75,7 @@ public class UserController {
 	 * @return 200 и обновлённый пользователь
 	 */
 	@PutMapping("/{id}")
-	public ResponseEntity<UserDto> updateUser(@PathVariable Long id, @RequestBody UserRequest request) {
+	public ResponseEntity<UserDto> updateUser(@PathVariable Long id, @RequestBody @Valid UserRequest request) {
 		User updatedUser = userService.updateUser(id, userDtoConverter.toUser(request));
 		return ResponseEntity.ok(userDtoConverter.toDto(updatedUser));
 	}

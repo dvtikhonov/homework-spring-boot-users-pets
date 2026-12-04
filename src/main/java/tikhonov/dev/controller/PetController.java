@@ -1,5 +1,6 @@
 package tikhonov.dev.controller;
 
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -43,7 +44,7 @@ public class PetController {
 	 * @return 201 и созданный питомец
 	 */
 	@PostMapping
-	public ResponseEntity<PetDto> createPet(@RequestBody CreatePetRequest request) {
+	public ResponseEntity<PetDto> createPet(@RequestBody @Valid CreatePetRequest request) {
 		Pet savedPet = petService.createPet(petDtoConverter.toPet(request));
 		return ResponseEntity.status(HttpStatus.CREATED).body(petDtoConverter.toDto(savedPet));
 	}
@@ -67,7 +68,7 @@ public class PetController {
 	 * @return 200 и обновлённый питомец
 	 */
 	@PutMapping("/{id}")
-	public ResponseEntity<PetDto> updatePet(@PathVariable Long id, @RequestBody UpdatePetRequest request) {
+	public ResponseEntity<PetDto> updatePet(@PathVariable Long id, @RequestBody @Valid UpdatePetRequest request) {
 		Pet updatedPet = petService.updatePet(id, petDtoConverter.toPet(request));
 		return ResponseEntity.ok(petDtoConverter.toDto(updatedPet));
 	}
