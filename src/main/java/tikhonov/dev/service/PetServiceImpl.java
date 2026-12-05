@@ -1,11 +1,11 @@
 package tikhonov.dev.service;
 
 import org.springframework.stereotype.Service;
+import tikhonov.dev.exception.PetNotFoundException;
+import tikhonov.dev.exception.UserNotFoundException;
 import tikhonov.dev.model.Pet;
 import tikhonov.dev.repository.PetRepository;
 import tikhonov.dev.repository.UserRepository;
-
-import java.util.NoSuchElementException;
 
 /**
  * Реализация сценариев питомца. Перед созданием проверяет, что владелец есть.
@@ -45,12 +45,12 @@ public class PetServiceImpl implements PetService {
 
 	/**
 	 * {@inheritDoc}
-	 * Новая кличка берётся из {@code pet}, идентификатор и владелец — из уже сохранённого питомца.
+	 * Новая кличка берётся из аргумента, идентификатор и владелец — из уже сохранённого питомца.
 	 */
 	@Override
-	public Pet updatePet(Long id, Pet pet) {
+	public Pet updatePet(Long id, String name) {
 		Pet existing = findPet(id);
-		return petRepository.save(new Pet(existing.id(), pet.name(), existing.userId()));
+		return petRepository.save(new Pet(existing.id(), name, existing.userId()));
 	}
 
 	/**
@@ -67,11 +67,11 @@ public class PetServiceImpl implements PetService {
 	 * Проверяет, что владелец с таким идентификатором сохранён.
 	 *
 	 * @param userId идентификатор владельца
-	 * @throws NoSuchElementException если пользователь не найден
+	 * @throws UserNotFoundException если пользователь не найден
 	 */
 	private void requireOwner(Long userId) {
 		userRepository.findById(userId)
-				.orElseThrow(() -> new NoSuchElementException("Пользователь с id " + userId + " не найден"));
+				.orElseThrow(() -> new UserNotFoundException(userId));
 	}
 
 	/**
@@ -79,10 +79,10 @@ public class PetServiceImpl implements PetService {
 	 *
 	 * @param id идентификатор питомца
 	 * @return найденный питомец
-	 * @throws NoSuchElementException если питомец не найден
+	 * @throws PetNotFoundException если питомец не найден
 	 */
 	private Pet findPet(Long id) {
 		return petRepository.findById(id)
-				.orElseThrow(() -> new NoSuchElementException("Питомец с id " + id + " не найден"));
+				.orElseThrow(() -> new PetNotFoundException(id));
 	}
 }

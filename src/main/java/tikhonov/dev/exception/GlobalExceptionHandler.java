@@ -12,7 +12,6 @@ import org.springframework.web.method.annotation.MethodArgumentTypeMismatchExcep
 import tikhonov.dev.dto.ServerMessageError;
 
 import java.time.LocalDateTime;
-import java.util.NoSuchElementException;
 
 /**
  * Переводит исключения API в единый ответ {@link ServerMessageError}.
@@ -49,14 +48,27 @@ public class GlobalExceptionHandler {
 	}
 
 	/**
-	 * Пользователь, питомец или владелец не найден.
+	 * Пользователь или владелец питомца не найден.
 	 *
-	 * @param ex исключение с текстом, кого не нашли
-	 * @return 404 и это пояснение
+	 * @param ex исключение с идентификатором пользователя
+	 * @return 404 и пояснение, кого не нашли
 	 */
-	@ExceptionHandler(NoSuchElementException.class)
-	public ResponseEntity<ServerMessageError> handleNotFound(NoSuchElementException ex) {
-		return ResponseEntity.status(HttpStatus.NOT_FOUND).body(error("Not Found", ex.getMessage()));
+	@ExceptionHandler(UserNotFoundException.class)
+	public ResponseEntity<ServerMessageError> handleUserNotFound(UserNotFoundException ex) {
+		return ResponseEntity.status(HttpStatus.NOT_FOUND)
+				.body(error("Not Found", "Пользователь с id " + ex.id() + " не найден"));
+	}
+
+	/**
+	 * Питомец не найден.
+	 *
+	 * @param ex исключение с идентификатором питомца
+	 * @return 404 и пояснение, кого не нашли
+	 */
+	@ExceptionHandler(PetNotFoundException.class)
+	public ResponseEntity<ServerMessageError> handlePetNotFound(PetNotFoundException ex) {
+		return ResponseEntity.status(HttpStatus.NOT_FOUND)
+				.body(error("Not Found", "Питомец с id " + ex.id() + " не найден"));
 	}
 
 	/**

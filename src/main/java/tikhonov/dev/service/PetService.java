@@ -1,9 +1,11 @@
 package tikhonov.dev.service;
 
+import tikhonov.dev.exception.PetNotFoundException;
+import tikhonov.dev.exception.UserNotFoundException;
 import tikhonov.dev.model.Pet;
 
 /**
- * Сценарии работы с питомцами. Принимает и возвращает внутреннюю модель, без DTO и HTTP.
+ * Сценарии работы с питомцами. DTO и HTTP сюда не попадают: создание принимает модель, смена клички — только имя.
  */
 public interface PetService {
 
@@ -12,7 +14,7 @@ public interface PetService {
 	 *
 	 * @param pet кличка и идентификатор владельца
 	 * @return сохранённый питомец
-	 * @throws java.util.NoSuchElementException если владелец не найден
+	 * @throws UserNotFoundException если владелец не найден
 	 */
 	Pet createPet(Pet pet);
 
@@ -21,25 +23,25 @@ public interface PetService {
 	 *
 	 * @param id идентификатор питомца
 	 * @return найденный питомец
-	 * @throws java.util.NoSuchElementException если питомец не найден
+	 * @throws PetNotFoundException если питомец не найден
 	 */
 	Pet getPet(Long id);
 
 	/**
 	 * Меняет кличку питомца. Владелец остаётся прежним.
 	 *
-	 * @param id  идентификатор питомца
-	 * @param pet модель, из которой берётся новая кличка
+	 * @param id   идентификатор питомца
+	 * @param name новая кличка
 	 * @return обновлённый питомец
-	 * @throws java.util.NoSuchElementException если питомец не найден
+	 * @throws PetNotFoundException если питомец не найден
 	 */
-	Pet updatePet(Long id, Pet pet);
+	Pet updatePet(Long id, String name);
 
 	/**
 	 * Удаляет питомца. После этого его нет и в списке владельца.
 	 *
 	 * @param id идентификатор питомца
-	 * @throws java.util.NoSuchElementException если питомец не найден
+	 * @throws PetNotFoundException если питомец не найден
 	 */
 	void deletePet(Long id);
 }

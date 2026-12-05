@@ -3,7 +3,6 @@ package tikhonov.dev.converter;
 import org.springframework.stereotype.Component;
 import tikhonov.dev.dto.CreatePetRequest;
 import tikhonov.dev.dto.PetDto;
-import tikhonov.dev.dto.UpdatePetRequest;
 import tikhonov.dev.model.Pet;
 
 /**
@@ -24,21 +23,6 @@ public class PetDtoConverter {
 				null,
 				request.name(),
 				request.userId());
-	}
-
-	/**
-	 * Создаёт модель для смены клички. Владельца в запросе нет, поэтому {@code userId} здесь {@code null}:
-	 * прежнего владельца подставит сервис.
-	 *
-	 * @param request новая кличка
-	 * @return модель только с новой кличкой
-	 */
-	public Pet toPet(UpdatePetRequest request) {
-
-		return new Pet(
-				null,
-				request.name(),
-				null);
 	}
 
 	/**

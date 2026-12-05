@@ -1,12 +1,13 @@
 package tikhonov.dev.service;
 
 import org.springframework.stereotype.Service;
+import tikhonov.dev.exception.UserNotFoundException;
 import tikhonov.dev.model.User;
+import tikhonov.dev.model.UserProfile;
 import tikhonov.dev.repository.PetRepository;
 import tikhonov.dev.repository.UserRepository;
 
 import java.util.List;
-import java.util.NoSuchElementException;
 
 /**
  * Реализация сценариев пользователя поверх хранилищ в памяти.
@@ -56,17 +57,17 @@ public class UserServiceImpl implements UserService {
 
 	/**
 	 * {@inheritDoc}
-	 * В сохраняемую запись подставляются поля из запроса и уже существующий id.
+	 * В сохраняемую запись подставляются поля профиля и уже существующий id.
 	 * Список питомцев заново читается из хранилища питомцев.
 	 */
 	@Override
-	public User updateUser(Long id, User user) {
+	public User updateUser(Long id, UserProfile profile) {
 		User existing = findUser(id);
 		User updated = userRepository.save(new User(
 				existing.id(),
-				user.name(),
-				user.email(),
-				user.age(),
+				profile.name(),
+				profile.email(),
+				profile.age(),
 				existing.pets()
 		));
 		return withPets(updated);
@@ -89,11 +90,11 @@ public class UserServiceImpl implements UserService {
 	 *
 	 * @param id идентификатор пользователя
 	 * @return найденный пользователь
-	 * @throws NoSuchElementException если пользователь не найден
+	 * @throws UserNotFoundException если пользователь не найден
 	 */
 	private User findUser(Long id) {
 		return userRepository.findById(id)
-				.orElseThrow(() -> new NoSuchElementException("Пользователь с id " + id + " не найден"));
+				.orElseThrow(() -> new UserNotFoundException(id));
 	}
 
 	/**

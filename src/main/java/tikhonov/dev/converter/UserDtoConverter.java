@@ -7,6 +7,7 @@ import tikhonov.dev.dto.UserRequest;
 import tikhonov.dev.dto.UserShortDto;
 import tikhonov.dev.model.Pet;
 import tikhonov.dev.model.User;
+import tikhonov.dev.model.UserProfile;
 
 import java.util.List;
 
@@ -40,6 +41,16 @@ public class UserDtoConverter {
 				request.email(),
 				request.age(),
 				List.of());
+	}
+
+	/**
+	 * Забирает из запроса только имя, почту и возраст.
+	 *
+	 * @param request тело обновления
+	 * @return поля, которые можно изменить у существующего пользователя
+	 */
+	public UserProfile toProfile(UserRequest request) {
+		return new UserProfile(request.name(), request.email(), request.age());
 	}
 
 	/**

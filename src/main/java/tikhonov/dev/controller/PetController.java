@@ -69,7 +69,7 @@ public class PetController {
 	 */
 	@PutMapping("/{id}")
 	public ResponseEntity<PetDto> updatePet(@PathVariable Long id, @RequestBody @Valid UpdatePetRequest request) {
-		Pet updatedPet = petService.updatePet(id, petDtoConverter.toPet(request));
+		Pet updatedPet = petService.updatePet(id, request.name());
 		return ResponseEntity.ok(petDtoConverter.toDto(updatedPet));
 	}
 

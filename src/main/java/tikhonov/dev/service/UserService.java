@@ -1,6 +1,8 @@
 package tikhonov.dev.service;
 
+import tikhonov.dev.exception.UserNotFoundException;
 import tikhonov.dev.model.User;
+import tikhonov.dev.model.UserProfile;
 
 import java.util.List;
 
@@ -22,7 +24,7 @@ public interface UserService {
 	 *
 	 * @param id идентификатор пользователя
 	 * @return пользователь с питомцами
-	 * @throws java.util.NoSuchElementException если пользователь не найден
+	 * @throws UserNotFoundException если пользователь не найден
 	 */
 	User getUser(Long id);
 
@@ -36,18 +38,18 @@ public interface UserService {
 	/**
 	 * Обновляет имя, почту и возраст. Список питомцев этот вызов не меняет.
 	 *
-	 * @param id   идентификатор пользователя
-	 * @param user новые имя, почта и возраст
+	 * @param id      идентификатор пользователя
+	 * @param profile новые имя, почта и возраст
 	 * @return обновлённый пользователь с прежними питомцами
-	 * @throws java.util.NoSuchElementException если пользователь не найден
+	 * @throws UserNotFoundException если пользователь не найден
 	 */
-	User updateUser(Long id, User user);
+	User updateUser(Long id, UserProfile profile);
 
 	/**
 	 * Удаляет пользователя и всех его питомцев. При отсутствии пользователя данные не меняются.
 	 *
 	 * @param id идентификатор пользователя
-	 * @throws java.util.NoSuchElementException если пользователь не найден
+	 * @throws UserNotFoundException если пользователь не найден
 	 */
 	void deleteUser(Long id);
 }
